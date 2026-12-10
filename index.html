@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swirl &amp; Scoop — Home</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='24' r='16' fill='%23ff5c8a'/><polygon points='20,36 44,36 32,60' fill='%23e09f3e'/></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="index.html">🍨 Swirl &amp; Scoop</a>
+        <div class="nav-links">
+            <a class="active" href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About</a>
+            <button class="btn ghost" type="button" onclick="toggleTheme()">🌓 Theme</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-grid">
+                <div>
+                    <h1>Build Your Swirl!</h1>
+                    <p>
+                        Welcome to <strong>Swirl &amp; Scoop</strong>. Try our <mark>fresh twists</mark>,
+                        old price <del>$6.50</del> now <ins>$4.50</ins>, or press <kbd>S</kbd> to add a scoop.
+                    </p>
+                    <div class="chip-row">
+                        <a class="btn" href="menu.html">See Menu</a>
+                        <a class="btn secondary" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <svg width="150" height="170" viewBox="0 0 170 190" aria-label="Ice cream cone">
+                        <circle cx="85" cy="58" r="36" fill="#ff7eb3"/>
+                        <circle cx="62" cy="74" r="24" fill="#ffd166"/>
+                        <circle cx="108" cy="74" r="24" fill="#80ed99"/>
+                        <polygon points="52,92 118,92 85,178" fill="#e09f3e"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="box">
+            <h2>Scoop Counter</h2>
+            <p>
+                Scoops: <strong id="scoop-count">1</strong> |
+                Total: <strong id="scoop-price">$2.50</strong>
+            </p>
+            <div class="chip-row">
+                <button class="btn" type="button" onclick="changeScoops(1)">+ Add Scoop</button>
+                <button class="btn ghost" type="button" onclick="changeScoops(-1)">- Remove</button>
+                <button class="btn secondary" type="button" onclick="resetScoops()">Reset</button>
+            </div>
+        </section>
+
+        <section class="box">
+            <h2>Highlights</h2>
+            <ul class="styled-list">
+                <li>Fresh daily swirls</li>
+                <li>Live scoop &amp; price counter</li>
+                <li>3 pages + custom 404 page</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>
+            Swirl &amp; Scoop · <a href="about.html">Contact</a> · <a href="missing-page.html">404 Page</a>
+        </p>
+    </footer>
+
+    <script>
+        let scoops = 1;
+
+        function playPop() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.frequency.value = 600;
+            gain.gain.value = 0.06;
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.08);
+        }
+
+        function changeScoops(n) {
+            scoops = Math.max(0, Math.min(8, scoops + n));
+            document.getElementById('scoop-count').textContent = scoops;
+            document.getElementById('scoop-price').textContent = '$' + (scoops * 2.5).toFixed(2);
+            playPop();
+        }
+
+        function resetScoops() {
+            scoops = 1;
+            document.getElementById('scoop-count').textContent = scoops;
+            document.getElementById('scoop-price').textContent = '$2.50';
+            playPop();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('night-mode');
+            playPop();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 's') changeScoops(1);
+        });
+    </script>
+</body>
+</html>

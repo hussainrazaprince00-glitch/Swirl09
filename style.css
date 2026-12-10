@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #fff9db;
+    --surface: #ffffff;
+    --card: #fffdf5;
+    --text: #2b1d0e;
+    --muted: #6b533b;
+    --accent: #ff5c8a;
+    --accent-2: #5b4bff;
+    --border: #ecdcb2;
+    --shadow: 0 12px 30px rgba(43, 29, 14, 0.08);
+}
+
+body.night-mode {
+    --bg: #171226;
+    --surface: #231b38;
+    --card: #2c2247;
+    --text: #f7f3ff;
+    --muted: #c4b8e6;
+    --accent: #ff7eb3;
+    --accent-2: #8b7eff;
+    --border: #3d3061;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+::selection {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, .brand {
+    font-family: 'Fredoka', sans-serif;
+    margin-top: 0;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 24px;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.nav-links a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent-2);
+    outline-offset: 2px;
+}
+
+.container {
+    max-width: 880px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.hero, .box {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+@media (max-width: 680px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.btn {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+}
+
+.btn.secondary {
+    background: var(--accent-2);
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+}
+
+.btn.ghost:hover {
+    border-color: var(--accent);
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.styled-list li {
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+}
+
+.styled-list li:nth-child(odd) {
+    background: rgba(255, 92, 138, 0.08);
+}
+
+.styled-list li:nth-child(even) {
+    background: rgba(91, 75, 255, 0.08);
+}
+
+mark {
+    background: #ffe066;
+    color: #2b1d0e;
+    padding: 1px 6px;
+    border-radius: 6px;
+}
+
+kbd {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-size: 0.85em;
+}
+
+.site-footer {
+    text-align: center;
+    padding: 24px 16px 36px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.site-footer a {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
